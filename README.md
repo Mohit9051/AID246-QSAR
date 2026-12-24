@@ -40,7 +40,7 @@ The workflow includes:
 3. Molecular descriptor generation  
 4. Compound-level grouped train/test splitting  
 5. Model training and evaluation  
-6. SHAP interpretation of predictions :contentReference[oaicite:6]{index=6}
+6. SHAP interpretation of predictions
 
 ## Results
 
@@ -50,7 +50,7 @@ The best-performing model in the study was **Random Forest**, achieving:
 - **F1 score:** 0.361
 - **MCC:** 0.182
 - **Active recall on held-out test set:** 0.841
-- **Hit-rate enrichment:** 1.88× over unranked selection :contentReference[oaicite:7]{index=7}
+- **Enrichment factor:** 1.91× at the top 1% of ranked compounds, 2.23× at the top 5% (random = 1.0×)
 
 These results suggest that dose-aware modelling can reduce experimental workload while retaining most genuine active compounds.
 
@@ -60,17 +60,20 @@ SHAP analysis showed that **log-transformed dose** was the most influential pred
 
 - methotrexate-like amino/heterocyclic motifs
 - vincristine-like ring nitrogen scaffolds
-- cyclophosphamide-like chlorine-containing alkylating groups :contentReference[oaicite:8]{index=8}
+- cyclophosphamide-like chlorine-containing alkylating groups
 
 ## Why This Project Matters
 
 This work helps recover value from historical NCI in vivo screening data and provides a reproducible framework for modelling other multi-dose bioassays. The approach is especially useful for prioritising compounds before expensive animal testing and for supporting oncology lead discovery efforts.
 
-## Repository Contents
+## Repository contents
 
-- `data/` — raw or processed assay data
-- `notebooks/` — exploratory analysis and modelling notebooks
-- `src/` — reusable code for preprocessing and training
-- `models/` — saved trained models
-- `results/` — evaluation outputs and plots
+- `dose_aware_qsar_aid246.ipynb` — the complete pipeline: assay parsing, dose featurisation, molecular descriptors, group-aware cross-validation, model comparison and SHAP analysis, with all outputs saved.
 
+The raw assay data is public and is downloaded from PubChem inside the notebook, so it is not stored here.
+
+## Limitations
+
+- 152 compounds is a small dataset; the ROC-AUC standard deviation (±0.091) across folds is large, so the ranking of models is not firmly established.
+- The assay is historical NCI screening data, with the class imbalance and measurement noise that implies.
+- Enrichment is measured on a held-out set of 361 rows; at the top 1% this is a single active compound, so that figure in particular is a weak estimate.
